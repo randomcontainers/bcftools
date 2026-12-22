@@ -172,7 +172,7 @@ HTSlib is compiled into bcftools, so the SBOM does not list it and vulnerability
 
 ## Updates
 
-The project checks the releases of [samtools/bcftools](https://github.com/samtools/bcftools/releases) every 15 minutes and follows the 1.x series. A release is picked up once it is 24 hours old. The BCFtools developers publish no checksum file or signature, so the tarball is checked against the SHA-256 digest GitHub records for the release asset. The new version and the tarball's SHA-256 are then committed to `package.yml`, and the images are rebuilt. Only the newest release is built; tags of older versions stay as they were last built, and a point release of an older series, such as 1.23.2 after 1.24, is not built.
+The project checks the releases of [samtools/bcftools](https://github.com/samtools/bcftools/releases) several times a day and follows the 1.x series. A release is picked up once it is 24 hours old. The BCFtools developers publish no checksum file or signature, so the tarball is checked against the SHA-256 digest GitHub records for the release asset. The new version and the tarball's SHA-256 are then committed to `package.yml`, and the images are rebuilt. Only the newest release is built; tags of older versions stay as they were last built, and a point release of an older series, such as 1.23.2 after 1.24, is not built.
 
 HTSlib security fixes reach the image with the BCFtools release that bundles them. HTSlib sometimes has a security release of its own: HTSlib 1.22.1 came out in July 2025, and the next BCFtools release followed five months later. In between, the image keeps the older HTSlib.
 
